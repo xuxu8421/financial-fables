@@ -11,6 +11,7 @@
   <meta property="og:url" content="https://xuxu8421.github.io/financial-fables/">
   <meta property="og:image" content="https://xuxu8421.github.io/financial-fables/assets/story-01.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://xuxu8421.github.io/financial-fables/en/">
   <link rel="canonical" href="https://xuxu8421.github.io/financial-fables/">
   <link rel="icon" type="image/webp" href="assets/story-01.webp">
   <title>金融寓言｜用故事学懂金融</title>
@@ -108,6 +109,9 @@
       .mobile-dock{position:fixed;z-index:55;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:5px;border:1px solid color-mix(in srgb,var(--line) 64%,transparent);border-radius:8px;background:color-mix(in srgb,var(--raised) 86%,transparent);box-shadow:0 14px 34px var(--shadow);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2)}.mobile-dock .icon-button{width:42px;height:42px}
     }
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+    .edition-link{padding:9px 6px;color:var(--teal-deep);font:600 14px system-ui;text-decoration:none}
+    .edition-link:hover{text-decoration:underline}
+    @media(max-width:480px){.edition-link{padding-inline:4px;font-size:12px}.site-header{gap:2px;padding-inline:6px}.brand-button{padding-inline:2px}.primary-nav button{min-width:auto;padding-inline:6px}}
   </style>
 </head>
 <body>
@@ -118,6 +122,7 @@
       <button type="button" data-route="stories">寓言故事</button>
     </nav>
     <div class="header-actions" aria-label="阅读设置">
+      <a lang="en" class="edition-link" href="en/">English</a>
       <button type="button" class="icon-button desktop-only" data-action="font-down" aria-label="减小字号" title="减小字号">A−</button>
       <button type="button" class="icon-button desktop-only" data-action="font-up" aria-label="增大字号" title="增大字号">A+</button>
       <button type="button" class="icon-button" data-action="toggle-theme" aria-label="切换深浅模式" title="切换深浅模式">◐</button>
@@ -200,7 +205,7 @@
     }
 
     function scrollForTarget(target){requestAnimationFrame(()=>{if(target==='stories'){document.getElementById('storyShelfSection').scrollIntoView({block:'start'})}else{window.scrollTo({top:0,left:0})}})}
-    function renderRoute(target){const normalized=normalizeTarget(target),index=stories.findIndex(story=>story.number===normalized);if(index>=0)renderStory(index);else renderHome(normalized);scrollForTarget(normalized)}
+    function renderRoute(target){document.querySelector(".edition-link").href="en/#"+normalizeTarget(target);const normalized=normalizeTarget(target),index=stories.findIndex(story=>story.number===normalized);if(index>=0)renderStory(index);else renderHome(normalized);scrollForTarget(normalized)}
     function navigate(target,options={}){const normalized=normalizeTarget(target),hash=routeHashes[normalized]||`#${normalized}`,method=options.replace?'replaceState':'pushState';if(location.hash!==hash){history[method](null,'',hash)}renderRoute(normalized)}
     function scheduleLocationRoute(){cancelAnimationFrame(routeFrame);routeFrame=requestAnimationFrame(()=>renderRoute(targetFromLocation()))}
 

@@ -2,7 +2,9 @@
 
 A 15-story financial learning app built with JavaScript, HTML, and CSS. It combines story-based explanations and quizzes with keyboard navigation, persistent reading state, and responsive media.
 
-**[Open the live app](https://xuxu8421.github.io/financial-fables/)** · [Project case study](https://xuxu8421.github.io/reader.html)
+**[English edition](https://xuxu8421.github.io/financial-fables/en/)** · [中文原版](https://xuxu8421.github.io/financial-fables/) · [Project case study](https://xuxu8421.github.io/reader.html)
+
+The English edition adapts the original Chinese stories into shorter illustrated readings. [Replay the twenty tosses in A Hundred Mirrors](https://xuxu8421.github.io/financial-fables/en/#14/replay) to follow how one account compounds.
 
 ## Engineering highlights
 
@@ -18,7 +20,7 @@ No package installation or build step is required. From the repository root:
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>. The application is served from `index.html`; illustrations are in `assets/`.
+Open <http://localhost:8000>. Open `/en/` for English or `/` for the original Chinese edition. Both use the illustrations in `assets/`.
 
 ## 关于项目
 
